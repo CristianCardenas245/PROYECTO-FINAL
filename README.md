@@ -10,12 +10,26 @@ Aplicacion web en Python con Django basada en el repositorio `https://github.com
 
 ## Ejecutar localmente
 
+En Windows, la forma mas rapida es:
+
+```bat
+setup_windows.bat
+```
+
+Usuario demo para modulos privados:
+
+```txt
+admin_demo / Demo12345
+```
+
+Ejecucion manual:
+
 ```bash
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py createsuperuser
+python manage.py crear_usuario_demo
 python manage.py runserver 0.0.0.0:9000
 ```
 
