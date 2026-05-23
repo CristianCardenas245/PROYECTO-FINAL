@@ -50,3 +50,5 @@ La descripcion de entrega y la infografia se encuentran en:
 
 - `ENTREGA.md`
 - `docs/infografia_tienda_deportiva.svg`
+- `PDT: Me toco usar el otro proyecto B pq el de mi hermana me esta generando varios errores y se me va mas tiempo jsjsjsjs, cualquier cosa que lo termine lo estaria subiendo para opiniones y sugerencias`
+  
