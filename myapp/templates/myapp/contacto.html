@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Contacto{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+            <p class="section-kicker">Modulo publico</p>
+            <h1 class="h2">Solicitud de informacion</h1>
+            <p class="lead">Los visitantes pueden enviar dudas o solicitudes comerciales sin iniciar sesion. Los mensajes quedan disponibles para gestion desde el administrador de Django.</p>
+        </div>
+        <div class="col-lg-7">
+            <div class="form-panel">
+                <form method="post">
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+                    <button class="btn btn-success" type="submit">Enviar mensaje</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

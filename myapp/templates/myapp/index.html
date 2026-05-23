@@ -1,14 +1,85 @@
 {% extends "base.html" %}
-{% load django_bootstrap5 %}
+{% load humanize %}
 
-{% block title %}Inicio{% endblock %}
+{% block title %}Catalogo publico{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-md-8 offset-md-2">
-        <h1>Bienvenido</h1>
-        <p class="lead">Esto es un ejemplo con Bootstrap 5 y Django.</p>
-        <a href="#" class="btn btn-primary">Empezar</a>
+<section class="hero-public">
+    <div class="container py-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="section-kicker">Modulo publico</p>
+                <h1 class="display-5 fw-bold">Catalogo deportivo para entrenar, comprar y administrar desde Django.</h1>
+                <p class="lead">Consulta maquinas de gimnasio y ropa deportiva sin iniciar sesion. Las areas de control de pedidos e indicadores quedan protegidas para usuarios autenticados.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="#catalogo" class="btn btn-light btn-lg">Ver catalogo</a>
+                    <a href="{% url 'contacto' %}" class="btn btn-outline-light btn-lg">Solicitar informacion</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-metrics">
+                    <div>
+                        <strong>{{ total_productos }}</strong>
+                        <span>productos cargados</span>
+                    </div>
+                    <div>
+                        <strong>2</strong>
+                        <span>categorias principales</span>
+                    </div>
+                    <div>
+                        <strong>2</strong>
+                        <span>modulos privados</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+
+<section class="container py-5" id="catalogo">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div>
+            <p class="section-kicker">Inventario visible</p>
+            <h2 class="h1">Productos disponibles</h2>
+        </div>
+        <form method="get" class="filter-box">
+            <label for="categoria" class="form-label">Filtrar por categoria</label>
+            <select id="categoria" name="categoria" class="form-select" onchange="this.form.submit()">
+                <option value="todas" {% if categoria_actual == 'todas' %}selected{% endif %}>Todas</option>
+                <option value="maquinas" {% if categoria_actual == 'maquinas' %}selected{% endif %}>Maquinas de gimnasio</option>
+                <option value="ropa" {% if categoria_actual == 'ropa' %}selected{% endif %}>Ropa deportiva</option>
+            </select>
+        </form>
+    </div>
+
+    <div class="product-grid">
+        {% for producto in productos %}
+            <article class="product-card">
+                <div class="product-thumb {{ producto.categoria }}">
+                    <span>{{ producto.get_categoria_display }}</span>
+                </div>
+                <div class="p-3">
+                    <h3 class="h5">{{ producto.nombre }}</h3>
+                    <p>{{ producto.descripcion }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>${{ producto.precio|intcomma }}</strong>
+                        <span class="badge text-bg-secondary">Stock: {{ producto.stock }}</span>
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <p>No hay productos registrados.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="info-band">
+    <div class="container py-4">
+        <div class="row g-4">
+            <div class="col-md-4"><strong>Publico:</strong> catalogo y contacto.</div>
+            <div class="col-md-4"><strong>Privado 1:</strong> panel con indicadores.</div>
+            <div class="col-md-4"><strong>Privado 2:</strong> registro y control de pedidos.</div>
+        </div>
+    </div>
+</section>
 {% endblock %}

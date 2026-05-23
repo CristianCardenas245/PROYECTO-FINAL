@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Infografia funcional del sistema Tienda Deportiva Academica</title>
+  <desc id="desc">Resumen visual de un sistema Django con catalogo publico, panel privado y gestion privada de pedidos.</desc>
+  <defs>
+    <linearGradient id="hero" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#103c2c"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#c8f05a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#17201b" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="900" fill="#f8faf7"/>
+  <rect x="70" y="55" width="1260" height="790" rx="28" fill="#ffffff" filter="url(#shadow)"/>
+  <rect x="70" y="55" width="1260" height="210" rx="28" fill="url(#hero)"/>
+  <text x="125" y="130" fill="#c8f05a" font-family="Arial, sans-serif" font-size="24" font-weight="700">RESUMEN IA DEL CODIGO FUENTE</text>
+  <text x="125" y="185" fill="#ffffff" font-family="Arial, sans-serif" font-size="54" font-weight="800">Tienda Deportiva Academica</text>
+  <text x="125" y="232" fill="#ecfdf5" font-family="Arial, sans-serif" font-size="26">Aplicacion web Python + Django basada en github.com/ithan1985/django</text>
+
+  <g transform="translate(125 325)">
+    <rect width="330" height="230" rx="18" fill="#e7f2ec"/>
+    <circle cx="58" cy="58" r="32" fill="#1d7a4d"/>
+    <text x="46" y="70" fill="#fff" font-family="Arial" font-size="36" font-weight="800">1</text>
+    <text x="35" y="118" fill="#17201b" font-family="Arial" font-size="30" font-weight="800">Modulo publico</text>
+    <text x="35" y="158" fill="#425047" font-family="Arial" font-size="22">Catalogo con filtro por</text>
+    <text x="35" y="188" fill="#425047" font-family="Arial" font-size="22">categoria y formulario</text>
+    <text x="35" y="218" fill="#425047" font-family="Arial" font-size="22">de contacto.</text>
+  </g>
+
+  <g transform="translate(535 325)">
+    <rect width="330" height="230" rx="18" fill="#eef2ff"/>
+    <circle cx="58" cy="58" r="32" fill="#274690"/>
+    <text x="46" y="70" fill="#fff" font-family="Arial" font-size="36" font-weight="800">2</text>
+    <text x="35" y="118" fill="#17201b" font-family="Arial" font-size="30" font-weight="800">Panel privado</text>
+    <text x="35" y="158" fill="#425047" font-family="Arial" font-size="22">Indicadores de productos,</text>
+    <text x="35" y="188" fill="#425047" font-family="Arial" font-size="22">inventario, pedidos y</text>
+    <text x="35" y="218" fill="#425047" font-family="Arial" font-size="22">mensajes pendientes.</text>
+  </g>
+
+  <g transform="translate(945 325)">
+    <rect width="330" height="230" rx="18" fill="#fff8e1"/>
+    <circle cx="58" cy="58" r="32" fill="#b7791f"/>
+    <text x="46" y="70" fill="#fff" font-family="Arial" font-size="36" font-weight="800">3</text>
+    <text x="35" y="118" fill="#17201b" font-family="Arial" font-size="30" font-weight="800">Pedidos privados</text>
+    <text x="35" y="158" fill="#425047" font-family="Arial" font-size="22">Registro, listado y estado</text>
+    <text x="35" y="188" fill="#425047" font-family="Arial" font-size="22">de compras con total</text>
+    <text x="35" y="218" fill="#425047" font-family="Arial" font-size="22">calculado.</text>
+  </g>
+
+  <g transform="translate(125 625)">
+    <rect width="1150" height="135" rx="18" fill="#17201b"/>
+    <text x="40" y="55" fill="#c8f05a" font-family="Arial" font-size="28" font-weight="800">Flujo del sistema</text>
+    <text x="40" y="98" fill="#ffffff" font-family="Arial" font-size="26">Visitante consulta productos -> envia contacto -> usuario autenticado entra al panel -> registra y controla pedidos.</text>
+  </g>
+  <text x="125" y="815" fill="#5f6f66" font-family="Arial" font-size="20">Tecnologias: Django, SQLite, Bootstrap 5, autenticacion nativa, admin Django, Docker opcional.</text>
+</svg>

@@ -1,0 +1,137 @@
+:root {
+    --ink: #17201b;
+    --muted: #5f6f66;
+    --green: #1d7a4d;
+    --lime: #c8f05a;
+    --teal: #0f766e;
+    --paper: #f8faf7;
+    --line: #d9e2dc;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+main {
+    min-height: calc(100vh - 132px);
+}
+
+.hero-public {
+    background:
+        linear-gradient(120deg, rgba(12, 54, 39, 0.96), rgba(15, 118, 110, 0.86)),
+        radial-gradient(circle at 80% 30%, rgba(200, 240, 90, 0.45), transparent 30%);
+    color: #fff;
+}
+
+.section-kicker {
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.hero-public .section-kicker {
+    color: var(--lime);
+}
+
+.hero-metrics,
+.form-panel,
+.panel-block,
+.metric-card,
+.product-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(23, 32, 27, 0.08);
+}
+
+.hero-metrics {
+    color: var(--ink);
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.hero-metrics div,
+.status-row {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.hero-metrics strong,
+.metric-card strong {
+    font-size: 2rem;
+}
+
+.hero-metrics span,
+.metric-card span,
+.product-card p {
+    color: var(--muted);
+}
+
+.filter-box {
+    min-width: min(100%, 280px);
+}
+
+.product-grid,
+.metric-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.metric-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.product-card {
+    overflow: hidden;
+}
+
+.product-thumb {
+    align-items: end;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #1d7a4d, #c8f05a);
+    color: #fff;
+    display: flex;
+    font-weight: 700;
+    padding: 1rem;
+}
+
+.product-thumb.ropa {
+    background: linear-gradient(135deg, #274690, #f9c74f);
+}
+
+.form-panel,
+.panel-block,
+.metric-card {
+    padding: 1.25rem;
+}
+
+.info-band {
+    background: #e7f2ec;
+    border-top: 1px solid var(--line);
+}
+
+.status-row {
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 0;
+}
+
+.status-row:last-child {
+    border-bottom: 0;
+}
+
+.site-footer {
+    background: #17201b;
+    color: #dce7df;
+    padding: 1.25rem 0;
+}

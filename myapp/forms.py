@@ -1,6 +1,17 @@
 from django import forms
+from .models import MensajeContacto, Pedido
 
-class EjemploForm(forms.Form):
-    nombre = forms.CharField(label='Nombre', max_length=100)
-    email = forms.EmailField(label='Correo')
-    mensaje = forms.CharField(label='Mensaje', widget=forms.Textarea)
+
+class ContactoForm(forms.ModelForm):
+    class Meta:
+        model = MensajeContacto
+        fields = ['nombre', 'email', 'mensaje']
+        widgets = {
+            'mensaje': forms.Textarea(attrs={'rows': 4}),
+        }
+
+
+class PedidoForm(forms.ModelForm):
+    class Meta:
+        model = Pedido
+        fields = ['cliente', 'producto', 'cantidad', 'estado']

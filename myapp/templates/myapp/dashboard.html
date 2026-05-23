@@ -1,184 +1,79 @@
 {% extends "base.html" %}
-{% load django_bootstrap5 %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}Panel privado{% endblock %}
 
 {% block content %}
-<!-- Gráficas -->
-<div class="row mt-4">
-    <!-- Gráfica de línea - Ventas -->
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">Ventas del mes</h5>
-            </div>
-            <div class="card-body">
-                <canvas id="ventasChart"></canvas>
-            </div>
+<section class="container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div>
+            <p class="section-kicker">Modulo privado 1</p>
+            <h1 class="h2">Panel de indicadores</h1>
+        </div>
+        <a href="{% url 'pedidos' %}" class="btn btn-dark align-self-md-center">Gestionar pedidos</a>
+    </div>
+
+    <div class="metric-grid mb-4">
+        <div class="metric-card">
+            <span>Productos</span>
+            <strong>{{ total_productos }}</strong>
+        </div>
+        <div class="metric-card">
+            <span>Inventario</span>
+            <strong>{{ total_inventario }}</strong>
+        </div>
+        <div class="metric-card">
+            <span>Pedidos</span>
+            <strong>{{ total_pedidos }}</strong>
+        </div>
+        <div class="metric-card">
+            <span>Mensajes pendientes</span>
+            <strong>{{ mensajes_pendientes }}</strong>
         </div>
     </div>
 
-    <!-- Gráfica de dona - Productos -->
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">Productos más vendidos</h5>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="panel-block">
+                <h2 class="h5">Pedidos recientes</h2>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Producto</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pedido in pedidos_recientes %}
+                                <tr>
+                                    <td>{{ pedido.cliente }}</td>
+                                    <td>{{ pedido.producto.nombre }}</td>
+                                    <td><span class="badge text-bg-info">{{ pedido.get_estado_display }}</span></td>
+                                    <td>${{ pedido.total }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="4">Aun no hay pedidos registrados.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <div class="card-body">
-                <canvas id="productosChart"></canvas>
+        </div>
+        <div class="col-lg-5">
+            <div class="panel-block">
+                <h2 class="h5">Estados de pedidos</h2>
+                {% for item in pedidos_por_estado %}
+                    <div class="status-row">
+                        <span>{{ item.estado|title }}</span>
+                        <strong>{{ item.total }}</strong>
+                    </div>
+                {% empty %}
+                    <p class="mb-0">Sin movimientos por ahora.</p>
+                {% endfor %}
             </div>
         </div>
     </div>
-</div>
-
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-    // Gráfica de línea - Ventas
-    const ctxVentas = document.getElementById('ventasChart').getContext('2d');
-    new Chart(ctxVentas, {
-        type: 'line',
-        data: {
-            labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'],
-            datasets: [{
-                label: 'Ventas ($)',
-                data: [1200, 2500, 1800, 3200],
-                borderColor: '#0d6efd',
-                backgroundColor: 'rgba(13, 110, 253, 0.1)',
-                fill: true,
-                tension: 0.4
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: { position: 'top' }
-            }
-        }
-    });
-
-    // Gráfica de dona - Productos
-    const ctxProductos = document.getElementById('productosChart').getContext('2d');
-    new Chart(ctxProductos, {
-        type: 'doughnut',
-        data: {
-            labels: ['Laptop', 'Mouse', 'Monitor', 'Teclado'],
-            datasets: [{
-                data: [40, 25, 20, 15],
-                backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545']
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: { position: 'bottom' }
-            }
-        }
-    });
-</script>
-
-<!-- Tarjetas de resumen -->
-<div class="row mb-4">
-    <div class="col-md-3">
-        <div class="card text-white bg-primary">
-            <div class="card-body">
-                <h5 class="card-title">Usuarios</h5>
-                <h2>1,240</h2>
-                <p class="mb-0">↑ 12% este mes</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-success">
-            <div class="card-body">
-                <h5 class="card-title">Ventas</h5>
-                <h2>$8,540</h2>
-                <p class="mb-0">↑ 8% este mes</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-warning">
-            <div class="card-body">
-                <h5 class="card-title">Pedidos</h5>
-                <h2>340</h2>
-                <p class="mb-0">↓ 3% este mes</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-danger">
-            <div class="card-body">
-                <h5 class="card-title">Errores</h5>
-                <h2>12</h2>
-                <p class="mb-0">↑ 2% este mes</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Tabla de últimos pedidos -->
-<div class="row">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">Últimos Pedidos</h5>
-            </div>
-            <div class="card-body">
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Cliente</th>
-                            <th>Producto</th>
-                            <th>Estado</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>001</td>
-                            <td>Juan Pérez</td>
-                            <td>Laptop</td>
-                            <td><span class="badge bg-success">Entregado</span></td>
-                            <td>$1,200</td>
-                        </tr>
-                        <tr>
-                            <td>002</td>
-                            <td>María López</td>
-                            <td>Mouse</td>
-                            <td><span class="badge bg-warning">Pendiente</span></td>
-                            <td>$25</td>
-                        </tr>
-                        <tr>
-                            <td>003</td>
-                            <td>Carlos Ruiz</td>
-                            <td>Monitor</td>
-                            <td><span class="badge bg-danger">Cancelado</span></td>
-                            <td>$350</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- Panel lateral -->
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">Actividad Reciente</h5>
-            </div>
-            <div class="card-body">
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item">👤 Nuevo usuario registrado</li>
-                    <li class="list-group-item">🛒 Pedido #004 creado</li>
-                    <li class="list-group-item">✅ Pedido #001 entregado</li>
-                    <li class="list-group-item">⚠️ Error en pago #003</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
-
+</section>
 {% endblock %}

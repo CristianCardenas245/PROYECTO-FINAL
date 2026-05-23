@@ -1,92 +1,38 @@
-# Proyecto Django ECCI
+# Tienda Deportiva Academica - Django ECCI
 
-Proyecto base de Django listo para ejecutar localmente, con Docker y preparado para subir a GitHub.
+Aplicacion web en Python con Django basada en el repositorio `https://github.com/ithan1985/django.git`.
 
-## Estructura principal
+## Modulos incluidos
 
-```txt
-mi_proyecto/
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── manage.py
-├── mi_proyecto/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-└── myapp/
-    ├── models.py
-    ├── views.py
-    ├── urls.py
-    ├── admin.py
-    ├── migrations/
-    └── templates/
-        └── index.html
-```
+- Publico: catalogo deportivo con filtro por categoria y formulario de contacto.
+- Privado 1: panel de indicadores con productos, inventario, pedidos y mensajes.
+- Privado 2: gestion de pedidos con registro, estado y total calculado.
 
-## Ejecutar con Docker
-
-1. Copiar variables de entorno:
-
-```bash
-cp .env.example .env
-```
-
-2. Construir y levantar el contenedor:
-
-```bash
-docker compose up --build
-```
-
-3. Abrir en el navegador:
-
-```txt
-http://localhost:9000
-```
-
-La ruta raíz `/` redirige a `/myapp/`.
-
-## Ejecutar migraciones
-
-En otra terminal:
-
-```bash
-docker compose exec web python manage.py migrate
-```
-
-## Crear superusuario
-
-```bash
-docker compose exec web python manage.py createsuperuser
-```
-
-Luego entrar a:
-
-```txt
-http://localhost:9000/admin/
-```
-
-## Ejecutar sin Docker
+## Ejecutar localmente
 
 ```bash
 python -m venv venv
-source venv/bin/activate
+venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env
 python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver 0.0.0.0:9000
 ```
 
-## Subir a GitHub
+Abrir `http://localhost:9000/`.
+
+## Ejecutar con Docker
 
 ```bash
-git init
-git add .
-git commit -m "Proyecto Django base con Docker"
-git branch -M main
-git remote add origin https://github.com/USUARIO/REPOSITORIO.git
-git push -u origin main
+copy .env.example .env
+docker compose up --build
 ```
+
+Abrir `http://localhost:9000/`.
+
+## Entrega
+
+La descripcion de entrega y la infografia se encuentran en:
+
+- `ENTREGA.md`
+- `docs/infografia_tienda_deportiva.svg`

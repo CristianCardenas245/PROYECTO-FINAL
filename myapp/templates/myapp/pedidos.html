@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Gestion de pedidos{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <p class="section-kicker">Modulo privado 2</p>
+            <h1 class="h2">Gestion de pedidos</h1>
+            <div class="form-panel">
+                <form method="post">
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+                    <button class="btn btn-success" type="submit">Registrar pedido</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="panel-block">
+                <h2 class="h5">Historial</h2>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pedido in pedidos %}
+                                <tr>
+                                    <td>{{ pedido.cliente }}</td>
+                                    <td>{{ pedido.producto.nombre }}</td>
+                                    <td>{{ pedido.cantidad }}</td>
+                                    <td><span class="badge text-bg-secondary">{{ pedido.get_estado_display }}</span></td>
+                                    <td>${{ pedido.total }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="5">Registra el primer pedido desde el formulario.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
